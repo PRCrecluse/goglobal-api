@@ -1,0 +1,40 @@
+[
+  {
+    "id": "review-reddit-opportunities",
+    "title": "Review Reddit opportunities",
+    "description": "Build a worksheet of Reddit threads and communities with source links, current rules links and columns for reviewer decisions.",
+    "operations": [
+      "geo-search-posts",
+      "geo-recommend-subreddits"
+    ],
+    "output": "review.csv",
+    "repository": "https://github.com/PRCrecluse/goglobal-reddit-discovery",
+    "example": "https://github.com/PRCrecluse/goglobal-reddit-discovery/blob/main/examples/review.csv",
+    "product": "https://www.goglobal.to/find-my-subreddits",
+    "product_label": "Open GoGlobal Subreddit Finder",
+    "commands": [
+      "git clone https://github.com/PRCrecluse/goglobal-reddit-discovery.git",
+      "cd goglobal-reddit-discovery",
+      "python3 review.py --demo --output review.csv"
+    ]
+  },
+  {
+    "id": "reconcile-managed-orders",
+    "title": "Reconcile managed Reddit orders",
+    "description": "Export managed orders to CSV and generate a delivery report with status counts and Reddit URLs to verify.",
+    "operations": [
+      "list-orders"
+    ],
+    "output": "demo-orders.csv and delivery-report.md",
+    "repository": "https://github.com/PRCrecluse/goglobal-reddit-orders-export",
+    "example": "https://github.com/PRCrecluse/goglobal-reddit-orders-export/blob/main/examples/delivery-report.md",
+    "product": "https://www.goglobal.to/guides/export-reddit-orders-to-csv",
+    "product_label": "Open GoGlobal order export guide",
+    "commands": [
+      "git clone https://github.com/PRCrecluse/goglobal-reddit-orders-export.git",
+      "cd goglobal-reddit-orders-export",
+      "python3 export_orders.py --demo --output demo-orders.csv",
+      "python3 report_orders.py demo-orders.csv --previous examples/previous-orders.csv > delivery-report.md"
+    ]
+  }
+]

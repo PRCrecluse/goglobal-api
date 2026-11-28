@@ -4,6 +4,20 @@ Start here to identify the API operation you need for the GoGlobal Reddit workfl
 
 **[API documentation and keys](https://www.goglobal.to/docs/api)** · **[GoGlobal](https://www.goglobal.to/)** · **[Dataset](https://huggingface.co/datasets/GEOgod/goglobal-api-catalog)** · **[Open the explorer](https://huggingface.co/spaces/GEOgod/goglobal-api-explorer)**
 
+## Start with a workflow
+
+| Job | Offline result | GoGlobal entry |
+| --- | --- | --- |
+| Review Reddit opportunities | [Review worksheet](https://github.com/PRCrecluse/goglobal-reddit-discovery/blob/main/examples/review.csv) with evidence, community rules and reviewer fields | [Subreddit Finder](https://www.goglobal.to/find-my-subreddits) |
+| Reconcile managed Reddit orders | [Delivery report](https://github.com/PRCrecluse/goglobal-reddit-orders-export/blob/main/examples/delivery-report.md) with order states and Reddit links to check | [List orders](https://www.goglobal.to/docs/api#list-orders) |
+
+Copy the offline commands from the [interactive explorer](https://huggingface.co/spaces/GEOgod/goglobal-api-explorer) or read the same [recipe manifest](recipes.json) on the CLI. Run demos in a new local directory with Python 3.10 or later. They use synthetic data and require no account.
+
+```sh
+python3 goglobal_api.py recipes
+python3 goglobal_api.py recipes --recipe reconcile-managed-orders
+```
+
 ## Quickstart
 
 Python 3.10 or later. The catalog runs offline.

@@ -12,9 +12,14 @@ from goglobal_http import APIError, request
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("catalog", "account", "orders"))
+    parser.add_argument("command", choices=("catalog", "recipes", "account", "orders"))
     parser.add_argument("--category", help="Only show a category when browsing the catalog.")
+    parser.add_argument("--recipe", help="Only show a workflow with this ID.")
     args = parser.parse_args()
+    if args.recipe and args.command != "recipes":
+        parser.error("--recipe applies only to recipes")
+    if args.category and args.command != "catalog":
+        parser.error("--category applies only to catalog")
     if args.command == "catalog":
         with Path(__file__).with_name("endpoints.jsonl").open(encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream]
@@ -23,8 +28,14 @@ def main():
         counts = Counter(row["category"] for row in filtered)
         print(json.dumps({"counts": dict(counts), "operations": filtered}, indent=2))
         return
-    if args.category:
-        parser.error("--category applies only to catalog")
+    if args.command == "recipes":
+        rows = json.loads(Path(__file__).with_name("recipes.json").read_text(encoding="utf-8"))
+        if args.recipe:
+            rows = [row for row in rows if row["id"] == args.recipe]
+            if not rows:
+                parser.error("Unknown recipe ID")
+        print(json.dumps(rows, indent=2))
+        return
     key = os.environ.get("GOGLOBAL_API_KEY")
     if not key:
         parser.error("Set GOGLOBAL_API_KEY for a live request")
